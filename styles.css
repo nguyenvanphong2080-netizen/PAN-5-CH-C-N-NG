@@ -1,0 +1,86 @@
+:root{
+  --bg:#071023;
+  --panel:#071428;
+  --accent1:#ff3b30; --accent2:#ff9500; --accent3:#ffd60a;
+  --accent4:#32d74b; --accent5:#5ac8fa; --accent6:#5856d6; --accent7:#ff2d55;
+}
+
+/* Basic reset */
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,Arial}
+html,body,#app{height:100%}
+body{background:linear-gradient(180deg,var(--bg), #021226);color:#eef6ff;min-height:100vh}
+
+/* Layout */
+.wrapper{display:flex;gap:18px;height:100vh;padding:18px}
+.menu-panel{
+  width:300px;background:rgba(255,255,255,0.03);backdrop-filter:blur(6px);
+  border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:14px;
+  border:1px solid rgba(255,255,255,0.04);
+  animation: menuGlow 3.5s linear infinite;
+}
+
+/* 7-color blinking gradient */
+@keyframes rainbow{
+  0%{background:linear-gradient(90deg,var(--accent1),var(--accent2))}
+  14%{background:linear-gradient(90deg,var(--accent2),var(--accent3))}
+  28%{background:linear-gradient(90deg,var(--accent3),var(--accent4))}
+  42%{background:linear-gradient(90deg,var(--accent4),var(--accent5))}
+  56%{background:linear-gradient(90deg,var(--accent5),var(--accent6))}
+  70%{background:linear-gradient(90deg,var(--accent6),var(--accent7))}
+  84%{background:linear-gradient(90deg,var(--accent7),var(--accent1))}
+  100%{background:linear-gradient(90deg,var(--accent1),var(--accent2))}
+}
+@keyframes menuGlow{0%{box-shadow:0 6px 30px rgba(0,0,0,0.5)}50%{box-shadow:0 10px 50px rgba(0,0,0,0.7)}100%{box-shadow:0 6px 30px rgba(0,0,0,0.5)}}
+
+/* Brand */
+.brand{display:flex;align-items:center;gap:12px}
+.logo-dot{width:14px;height:14px;border-radius:50%;background:linear-gradient(90deg,var(--accent1),var(--accent2));box-shadow:0 8px 26px rgba(255,120,80,0.12)}
+.brand-text{font-weight:800;letter-spacing:.4px}
+
+/* Menu items */
+.menu-list{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.menu-item{
+  padding:12px;border-radius:10px;border:none;background:rgba(255,255,255,0.02);
+  color:inherit;font-weight:700;text-align:left;cursor:pointer;transition:transform .12s ease,opacity .12s ease;
+  position:relative;overflow:hidden;
+}
+.menu-item:hover{transform:translateX(6px)}
+.menu-item.active{outline:2px solid rgba(255,255,255,0.06);box-shadow:0 8px 20px rgba(0,0,0,0.45)}
+.menu-item::after{content:'';position:absolute;inset:0;opacity:0;pointer-events:none;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0));transition:opacity .25s}
+.menu-item.active::after{opacity:1}
+
+/* Apply rainbow to top area */
+.menu-panel::before{
+  content:'';position:absolute;left:18px;right:18px;top:18px;height:6px;border-radius:6px;
+  background:linear-gradient(90deg,var(--accent1),var(--accent2)); animation: rainbow 3s linear infinite;
+  opacity:.9;filter:blur(.8px)
+}
+
+/* Controls */
+.controls{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.action-btn{padding:10px;border-radius:10px;border:none;background:linear-gradient(90deg,#ffd86b,#ff7a59);color:#07101a;font-weight:800;cursor:pointer}
+.action-btn.alt{background:linear-gradient(90deg,#9be7ff,#6da3ff);color:#021028}
+.loader{display:none;gap:8px;align-items:center}
+.progress{height:10px;width:100%;background:rgba(0,0,0,0.12);border-radius:999px;overflow:hidden}
+#progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#5efc8d,#3bd1ff)}
+
+.selected-box{display:flex;flex-direction:column;gap:6px}
+.selected-list{min-height:28px;padding:6px;background:rgba(255,255,255,0.02);border-radius:8px;font-weight:700}
+
+/* Main panel */
+.main-panel{flex:1;display:flex;flex-direction:column;gap:18px}
+header{display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:20px}
+.log-card, .options-card{background:rgba(255,255,255,0.02);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+.log-area{max-height:360px;overflow:auto;padding:8px;background:rgba(0,0,0,0.18);border-radius:8px;}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.6)}
+.modal.hidden{display:none}
+.modal-box{background:#04122a;padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);width:320px;text-align:center}
+
+/* small screens */
+@media(max-width:840px){
+  .wrapper{flex-direction:column;padding:12px}
+  .menu-panel{width:100%}
+}

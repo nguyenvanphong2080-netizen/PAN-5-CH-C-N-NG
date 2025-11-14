@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Menu Control — Demo UI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrapper">
+    <aside class="menu-panel">
+      <div class="brand">
+        <div class="logo-dot"></div>
+        <div class="brand-text">FF Menu • Demo</div>
+      </div>
+
+      <nav class="menu-list">
+        <button class="menu-item" data-key="Aimbot">Aimbot</button>
+        <button class="menu-item" data-key="Nhạy">Nhạy</button>
+        <button class="menu-item" data-key="Sensitivity">Sensitivity</button>
+        <button class="menu-item" data-key="Pix_lố_đầu">Pix lố đầu</button>
+        <button class="menu-item" data-key="Bám_đầu">Bám đầu</button>
+      </nav>
+
+      <div class="controls">
+        <div class="selected-box">
+          <div class="label">Đã chọn:</div>
+          <div id="selected-list" class="selected-list">Chưa có</div>
+        </div>
+
+        <button id="run-file" class="action-btn">Chạy file</button>
+        <div id="loader" class="loader" aria-hidden="true">
+          <div class="progress"><div id="progress-bar"></div></div>
+          <div id="progress-text">0%</div>
+        </div>
+
+        <button id="open-app" class="action-btn alt">Mở ứng dụng Free Fire</button>
+
+        <div class="disclaimer">
+          <strong>Lưu ý:</strong> Đây là **giao diện demo**. Không thực hiện can thiệp vào trò chơi.
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header>
+        <h1>Control Center</h1>
+        <div class="status">Status: <span id="status-text">Sẵn sàng</span></div>
+      </header>
+
+      <section class="log-card">
+        <h2>Log hoạt động</h2>
+        <div id="log-area" class="log-area"></div>
+      </section>
+
+      <section class="options-card">
+        <h2>Cài đặt nhanh</h2>
+        <div class="toggles">
+          <label><input type="checkbox" id="no-vibrate"> Không rung tâm</label>
+          <label><input type="checkbox" id="pix-top"> Pix lố đầu (hiệu ứng)</label>
+        </div>
+
+        <div class="extra-controls">
+          <label>Sensitivity: <input id="sensitivity" type="range" min="1" max="10" value="5"></label>
+          <label>Nhạy: <input id="nhay" type="range" min="1" max="10" value="5"></label>
+          <label>Bám đầu: <input id="bam" type="range" min="0" max="100" value="50"></label>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Out modal -->
+  <div id="out-modal" class="modal hidden">
+    <div class="modal-box">
+      <h3>Out sảnh</h3>
+      <p>Bạn đã chọn quá số lượng chức năng cho phép. Hệ thống sẽ huỷ chọn và khóa giao diện trong giây lát.</p>
+      <button id="modal-ok" class="action-btn">OK</button>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
